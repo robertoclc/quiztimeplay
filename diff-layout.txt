@@ -1,0 +1,18 @@
+﻿diff --git a/src/layouts/Layout.astro b/src/layouts/Layout.astro
+index 7e1aba0..17724a2 100644
+--- a/src/layouts/Layout.astro
++++ b/src/layouts/Layout.astro
+@@ -114,12 +114,7 @@ const schema = {
+ ></script>
+ 
+ <!-- Google AdSense -->
+-
+-<script
+-    async
+-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4007513954226457"
+-    crossorigin="anonymous">
+-</script>
++<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8668392586132525" crossorigin="anonymous"></script>
+ 
+ <slot name="head" />
+ 

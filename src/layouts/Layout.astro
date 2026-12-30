@@ -21,8 +21,21 @@ interface Props {
 const {
     title = "QuizTimePlay | Site oficial do canal Quiz Time - Teste Seus Conhecimentos",
     description = "Assista aos melhores quizzes do YouTube sobre Conhecimentos Gerais, História, Futebol, Bíblia, Ciências, Filmes, Turismo, Música e muito mais. Novos desafios a cada 15 dias.",
-    canonical = site
+    canonical,
 } = Astro.props;
+
+const rawPathname = Astro.url.pathname || "/";
+const normalizedPath =
+    rawPathname === "/"
+        ? "/"
+        : rawPathname
+            .replace(/\/index\.html$/i, "")
+            .replace(/\.html$/i, "")
+            .replace(/\/+$/, "") || "/";
+
+const canonicalUrl = canonical
+    ? new URL(canonical, site).toString()
+    : new URL(normalizedPath, site).toString();
 
 const schema = {
     "@context": "https://schema.org",
@@ -76,7 +89,7 @@ const schema = {
 
 <meta name="keywords" content="quiz, quizzes, conhecimentos gerais, futebol, história, ciência, cultura pop, QuizTimePlay, Quiz Time Teste Seus Conhecimentos, YouTube" />
 
-<link rel="canonical" href={canonical} />
+<link rel="canonical" href={canonicalUrl} />
 
 <meta name="theme-color" content="#2563eb" />
 
@@ -90,7 +103,7 @@ const schema = {
 
 <meta property="og:description" content={description} />
 
-<meta property="og:url" content={canonical} />
+<meta property="og:url" content={canonicalUrl} />
 
 <meta property="og:image" content={image} />
 
@@ -114,12 +127,7 @@ const schema = {
 ></script>
 
 <!-- Google AdSense -->
-
-<script
-    async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4007513954226457"
-    crossorigin="anonymous">
-</script>
+<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8668392586132525" crossorigin="anonymous"></script>
 
 <slot name="head" />
 
